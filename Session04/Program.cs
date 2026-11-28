@@ -25,12 +25,24 @@ namespace Session04
             //PrintWelcomeMessage();
             #endregion
             #region Question 4
-            //-Q04. Write a method PrintBookTitle(string title) that prints "Book title: " + title. Call it with "Clean Code".
-            void PrintBookTitle(string title)
+            //-Q04. Write a method PrintBookTitle(string title) that prints "Book title: " + title. Call it with "Clean Code"            //void PrintBookTitle(string title)
+            //{
+            //    Console.WriteLine("Book title: " + title);
+            //}
+            //PrintBookTitle("Clean Code");
+            #endregion
+            #region Question 5
+            //-Q05. Write a method AddBonusPages(int pages) that adds 50 to pages. Call it with a variable int pages = 400; and print pages afterward. What do you expect to see, and why?
+            
+            void AddBonusPages(int pages)
             {
-                Console.WriteLine("Book title: " + title);
+                pages += 50;
             }
-            PrintBookTitle("Clean Code");
+            int pages = 400;
+            AddBonusPages(pages);
+            Console.WriteLine(pages);
+
+            //I expect to see 400 because C# passes the integer value by value. The method receives a copy of the original variable, so adding 50 changes only the local copy, not the original `pages` variable.
             #endregion
         }
     }

@@ -1,4 +1,5 @@
 ﻿using System.Drawing;
+using System.Reflection;
 using System.Xml.Linq;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -72,15 +73,34 @@ namespace Session04
             #endregion
             #region Question 8
             //-Q08. Write a method ReplaceArray(ref double[] prices) that replaces prices entirely with a new array { 10.0, 12.5, 15.0 }.Call it with your prices array and print prices.Length afterward.
-            void ReplaceArray(ref double[] prices)
-            {
-                prices = new double[] { 10.0, 12.5, 15.0 };
-            }
-            double[] prices = { 25.5, 40.0, 33.75 };
-            ReplaceArray(ref prices);
-            Console.WriteLine(prices.Length);
+            //void ReplaceArray(ref double[] prices)
+            //{
+            //    prices = new double[] { 10.0, 12.5, 15.0 };
+            //}
+            //double[] prices = { 25.5, 40.0, 33.75 };
+            //ReplaceArray(ref prices);
+            //Console.WriteLine(prices.Length);
 
             //I expect to see 3 because the method uses the `ref` keyword, allowing it to replace the original array reference with a new array containing three elements.Therefore, the original `prices` variable now refers to the new array.
+            #endregion
+            #region Question 9
+            //-Q09. Write a method bool TryGetPrice(string title, out double price) that returns true and sets price to 25.5 if title is "Clean Code", otherwise returns false and sets price to 0.Call it and print the price if found.
+            bool TryGetPrice(string title, out double price)
+            {
+                if (title == "Clean Code")
+                {
+                    price = 25.5;
+                    return true;
+                }
+                else
+                {
+                    price = 0;
+                    return false;
+                }
+            }
+            TryGetPrice("Clean Code", out double price);
+            Console.WriteLine(price);
+
             #endregion
         }
     }

@@ -1,4 +1,6 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using System.Drawing;
+using System.Xml.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Session04
 {
@@ -58,15 +60,27 @@ namespace Session04
             #endregion
             #region Question 7
             //-Q07. Rewrite the method from question 5 as AddBonusPagesByRef(ref int pages) using ref. Call it and print pages afterward. How is the result different from question 5?
-            void AddBonusPagesByRef(ref int pages)
-            {
-                pages += 50;
-            }
-            int pages = 400;
-            AddBonusPagesByRef(ref pages);
-            Console.WriteLine(pages);
+            //void AddBonusPagesByRef(ref int pages)
+            //{
+            //    pages += 50;
+            //}
+            //int pages = 400;
+            //AddBonusPagesByRef(ref pages);
+            //Console.WriteLine(pages);
 
             ////I expect to see 450 because the ref keyword allows the method to modify the original variable directly.
+            #endregion
+            #region Question 8
+            //-Q08. Write a method ReplaceArray(ref double[] prices) that replaces prices entirely with a new array { 10.0, 12.5, 15.0 }.Call it with your prices array and print prices.Length afterward.
+            void ReplaceArray(ref double[] prices)
+            {
+                prices = new double[] { 10.0, 12.5, 15.0 };
+            }
+            double[] prices = { 25.5, 40.0, 33.75 };
+            ReplaceArray(ref prices);
+            Console.WriteLine(prices.Length);
+
+            //I expect to see 3 because the method uses the `ref` keyword, allowing it to replace the original array reference with a new array containing three elements.Therefore, the original `prices` variable now refers to the new array.
             #endregion
         }
     }

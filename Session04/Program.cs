@@ -104,16 +104,27 @@ namespace Session04
             #endregion
             #region Question 10
             //-Q10. Write a method PrintBookInfo(string title, int pages = 300) where pages is optional. Call it once with only a title, and once passing both a title and pages.
-            void PrintBookInfo(string title, int pages = 300)
-            {
-                Console.WriteLine($"Book title: {title}, Pages: {pages}");
-            }
+            //void PrintBookInfo(string title, int pages = 300)
+            //{
+            //    Console.WriteLine($"Book title: {title}, Pages: {pages}");
+            //}
             //PrintBookInfo("Clean Code");
             //PrintBookInfo("The Pragmatic Programmer", 352);
             #endregion
             #region Question 11
             //-Q11. Using the PrintBookInfo method from the question above, call it by naming the parameters, passing pages before title.
-            PrintBookInfo(pages: 400, title: "Refactoring");
+            //PrintBookInfo(pages: 400, title: "Refactoring");
+            #endregion
+            #region Question 12
+            //-Q12. Write a method PrintAllTitles(params string[] titles) that prints each title on its own line. Call it with three book titles
+            void PrintAllTitles(params string[] titles)
+            {
+                foreach (var title in titles)
+                {
+                    Console.WriteLine(title);
+                }
+            }
+            PrintAllTitles("Clean Code", "The Pragmatic Programmer", "Refactoring");
             #endregion
         }
     }

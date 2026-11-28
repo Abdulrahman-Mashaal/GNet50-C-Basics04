@@ -46,15 +46,27 @@ namespace Session04
             #endregion
             #region Question 6
             //-Q06. Write a method ApplyDiscount(double[] prices) that subtracts 5 from prices[0]. Call it with double[] prices = { 25.5, 40.0 }; and print prices[0] afterward.What do you expect to see, and why?
-            void ApplyDiscount(double[] prices)
-            {
-                prices[0] -= 5;
-            }
-            double[] prices = { 25.5, 40.0 };
-            ApplyDiscount(prices);
-            Console.WriteLine(prices[0]);
+            //void ApplyDiscount(double[] prices)
+            //{
+            //    prices[0] -= 5;
+            //}
+            //double[] prices = { 25.5, 40.0 };
+            //ApplyDiscount(prices);
+            //Console.WriteLine(prices[0]);
 
-            //I expect to see 20.5 because arrays are reference types in C#. The method receives a copy of the reference, but both references point to the same array in memory. Therefore, modifying prices[0] inside the method affects the original array.
+            ////I expect to see 20.5 because arrays are reference types in C#. The method receives a copy of the reference, but both references point to the same array in memory. Therefore, modifying prices[0] inside the method affects the original array.
+            #endregion
+            #region Question 7
+            //-Q07. Rewrite the method from question 5 as AddBonusPagesByRef(ref int pages) using ref. Call it and print pages afterward. How is the result different from question 5?
+            void AddBonusPagesByRef(ref int pages)
+            {
+                pages += 50;
+            }
+            int pages = 400;
+            AddBonusPagesByRef(ref pages);
+            Console.WriteLine(pages);
+
+            ////I expect to see 450 because the ref keyword allows the method to modify the original variable directly.
             #endregion
         }
     }
